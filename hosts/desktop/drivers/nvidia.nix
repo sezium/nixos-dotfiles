@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, user, ... }:
 {
 
   # Enable OpenGL
@@ -46,5 +46,11 @@
 
     # Optionally, you may need to select the appropriate driver version for your specific GPU.
     package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+  };
+
+
+  # WARNING !!! this is not part of the default nvidia configuration.
+  home-manager.users.${user}= {
+    myHyprland.nvidiaDesktop = true;
   };
 }

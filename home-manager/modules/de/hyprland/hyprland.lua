@@ -1,5 +1,5 @@
 -----------------------------
----- VARIABILI D'AMBIENTE ----
+---- VARIABILI D'AMBIENTE ---
 -----------------------------
 hl.env("NIXOS_OZONE_WL", "1")
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
@@ -17,11 +17,11 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
 -- questo blocco resta vuoto.
 @nvidiaEnvBlock@
 
--------------
+-----------------
 ---- MONITOR ----
--------------
-hl.monitor({ output = "eDP-1",    mode = "preferred", position = "auto", scale = 1.0 })
-hl.monitor({ output = "HDMI-A-2", mode = "preferred", position = "auto", scale = 2.0 })
+-----------------
+hl.monitor({ output = "eDP-1",    mode = "preferred", position = "auto", scale = 1.0})
+hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@60", position = "auto", scale = 2.0, mirror = "eDP-1"})
 
 hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
 
@@ -78,7 +78,7 @@ hl.config({
 })
 
 -------------------
----- DECORATION ----
+---- DECORATION ---
 -------------------
 hl.config({
     decoration = {
@@ -87,13 +87,13 @@ hl.config({
             enabled = false,
         },
         blur = {
-            enabled = false,
+            enabled = alse,
         },
     },
 })
 
 -------------------
----- ANIMATIONS ----
+---- ANIMATIONS ---
 -------------------
 hl.config({
     animations = {
@@ -149,7 +149,7 @@ hl.config({
         scroll_factor = 1.0,
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll = true,
             disable_while_typing = false,
             scroll_factor = 0.2,
         },
@@ -166,12 +166,21 @@ hl.device({ name = "tpps/2-ibm-trackpoint", sensitivity = 0.64 })
 
 ------------------
 ---- GESTURES ----
-------------------overshot
+------------------
 hl.gesture({
     fingers = 3,
     direction = "horizontal",
     action = "workspace",
     invert = true,
+
+})
+
+hl.config({
+   gestures = {
+        workspace_swipe_forever = true,
+        workspace_swipe_create_new = true,
+        workspace_swipe_distance = 250,
+    },
 })
 
 ----------------

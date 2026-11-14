@@ -21,7 +21,6 @@ in
 
         shellAliases = {
 
-            yz = "yazi";
             vif = "${paths.scripts}/vif.sh";
             zvif = "${paths.scripts}/zvif.sh";
             vig = "${paths.scripts}/vig.sh";

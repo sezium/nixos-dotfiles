@@ -52,8 +52,12 @@
     playerctl
 
     # Image / drawing / notes
-    aseprite
     xournalpp
+    prismlauncher
+
+    #browser
+    # brave
+    librewolf
 
     # File manager / XFCE tools
     xfconf
@@ -65,14 +69,10 @@
     gvfs
 
     # Browser / web
-    brave
 
     # Documents / office
     libreoffice
     zathura
-
-    # Gaming
-    prismlauncher
 
     # Media (video / image / audio)
     mpv
