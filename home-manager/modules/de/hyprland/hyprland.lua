@@ -34,6 +34,11 @@ local fileManager = terminal .. " $SHELL -c yazi"
 local menu        = "wofi --show drun"
 local lockScreen  = "hyprlock"
 local browser     = "$BROWSER"
+local appBar      = "waybar"
+
+-- Valori "normali" di bordo e gaps: usati sia nel blocco general
+-- sia per ripristinare tutto quando esci dallo zen mode (SUPER + E)
+local normal = { border_size = 2, gaps_in = 4, gaps_out = 12 }
 
 -- Path centralizzati, iniettati da home-manager (config.myPaths.*)
 -- Non vanno mockati qui dentro: se cambiano, cambiano in
@@ -47,7 +52,7 @@ local screenshotsDir  = "@screenshotsDir@"
 hl.on("hyprland.start", function()
     hl.exec_cmd(lockScreen)
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd(appBar)
     hl.exec_cmd(browser, { workspace = "1 silent" })
     hl.exec_cmd(terminal, { workspace = "2 silent" })
 end)
@@ -61,9 +66,9 @@ end)
 -----------------
 hl.config({
     general = {
-        gaps_in = 4,
-        gaps_out = 12,
-        border_size = 2,
+        gaps_in = normal.gaps_in,
+        gaps_out = normal.gaps_out,
+        border_size = normal.border_size,
         resize_on_border = true,
         allow_tearing = false,
         layout = "dwindle",
@@ -87,7 +92,7 @@ hl.config({
             enabled = false,
         },
         blur = {
-            enabled = alse,
+            enabled = false,
         },
     },
 })
@@ -271,6 +276,25 @@ hl.bind(mainMod .. " + A", function()
     local enabled = hl.get_config("animations.enabled")
     hl.config({ animations = { enabled = not enabled } })
 end)
+
+-- Zen mode: SUPER + E toglie bordi, gaps e waybar; premuto di nuovo ripristina
+local zen = false
+
+hl.bind(mainMod .. " + E", function()
+    zen = not zen
+    if zen then
+        hl.config({ general = { border_size = 0, gaps_in = 0, gaps_out = 0 } })
+        hl.exec_cmd("pkill " .. appBar)
+    else
+        hl.config({ general = {
+            border_size = normal.border_size,
+            gaps_in = normal.gaps_in,
+            gaps_out = normal.gaps_out,
+        } })
+        hl.exec_cmd(appBar)
+    end
+end)
+
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(scriptsDir .. "/waybar.sh"))
 
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

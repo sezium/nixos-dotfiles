@@ -71,6 +71,7 @@
       vim.enable = true;
       waybar.enable = true;
       # wofi.enable = true;
+      librewolf.profileNames = [ "default" ];
       zathura.enable = true;
     };
   };

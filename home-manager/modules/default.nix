@@ -6,6 +6,7 @@
     ./media
     ./services
     ./session
+    ./browser
 
   ];
 

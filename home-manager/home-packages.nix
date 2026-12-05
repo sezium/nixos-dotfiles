@@ -15,6 +15,7 @@
     jq 
     entr # used to run a command after a file changes
     lazygit
+    file
 
     # Screenshot
     grim 
@@ -57,7 +58,6 @@
 
     #browser
     # brave
-    librewolf
 
     # File manager / XFCE tools
     xfconf
