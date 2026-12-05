@@ -16,6 +16,9 @@
     entr # used to run a command after a file changes
     lazygit
     file
+    gdb
+    tldr
+    bc
 
     # Screenshot
     grim 
@@ -57,7 +60,7 @@
     prismlauncher
 
     #browser
-    # brave
+    brave
 
     # File manager / XFCE tools
     xfconf
