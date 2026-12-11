@@ -10,6 +10,8 @@
     ../../modules
   ];
 
+  drivers.intel.enable = true;
+
   networking.hostName = hostname;
   system.stateVersion = stateVersion;
 
