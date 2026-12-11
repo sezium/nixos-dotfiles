@@ -72,4 +72,10 @@ To get started with this setup, follow these steps:
     sudo nixos-rebuild switch --flake ./#<hostname>
     # or nixos-install --flake ./#<hostname> if you are installing on a fresh system
     home-manager switch --flake ./#sezium
+
+    or once built:
+    cd ~/.config/nixos-dotfiles
+    git add -A
+    nh os switch . -H desktop
+    nh home switch . -c sezium@desktop
     ```

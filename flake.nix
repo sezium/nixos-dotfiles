@@ -50,17 +50,21 @@
         };
       }) {} hosts;
 
-    homeConfigurations.${user} = home-manager.lib.homeManagerConfiguration {
-      pkgs = nixpkgs.legacyPackages.${system};
-      extraSpecialArgs = {
-        inherit inputs homeStateVersion user;
-      };
+    homeConfigurations = nixpkgs.lib.listToAttrs (map (host: {
+      name = "${user}@${host.hostname}";
+      value = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${system};
+        extraSpecialArgs = {
+          inherit inputs homeStateVersion user;
+        };
 
-      modules = [
-        ./home-manager/home.nix
-        stylix.homeModules.stylix
-      ];
-    };
+        modules = [
+          ./home-manager/home.nix
+          stylix.homeModules.stylix
+          { myHyprland.nvidiaDesktop = host.hostname == "desktop"; }
+        ];
+      };
+    }) hosts);
 
 
 
