@@ -30,7 +30,7 @@ hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
 ---------------
 local mainMod     = "SUPER"
 local terminal    = "$TERMINAL"
-local fileManager = terminal .. " $SHELL -c yazi"
+local fileManager = "thunar"
 local menu        = "wofi --show drun"
 local lockScreen  = "hyprlock"
 local browser     = "$BROWSER"
