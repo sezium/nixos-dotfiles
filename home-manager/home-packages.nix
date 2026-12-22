@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
 
   home.packages = with pkgs; [
 
@@ -83,7 +83,6 @@
 
     # Wayland / Hyprland utilities
     hyprpaper
-    waybar
     wofi
     wl-clipboard
     wf-recorder
@@ -96,6 +95,15 @@
     wine64
     winetricks
 
+  ] ++ [
+    # "systeminfo" fa eseguire lspci a Hyprland, che si blocca al primo click
+    # sui workspace: "status" da' lo stesso configProvider senza bloccare.
+    (inputs.nixpkgs-waybar.legacyPackages.${pkgs.stdenv.hostPlatform.system}.waybar.overrideAttrs (old: {
+      postPatch = (old.postPatch or "") + ''
+        substituteInPlace src/modules/hyprland/backend.cpp \
+          --replace-fail 'getSocket1Reply("systeminfo")' 'getSocket1Reply("status")'
+      '';
+    }))
   ];
 
 }

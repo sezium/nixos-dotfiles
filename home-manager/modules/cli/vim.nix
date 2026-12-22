@@ -49,7 +49,7 @@ in {
 
       autocmd FileType cpp noremap <F8>  :w <bar> !clear && g++ -D OII -std=c++17 -O2 %:t -o %:r.out && ./%:r.out < input.txt<CR>
       autocmd FileType cpp noremap <F9>  :w <bar> !clear && g++ -D OII -std=c++17 -O2 %:t -o %:r.out && ./%:r.out<CR>
-      autocmd FileType cpp noremap <F10> :w <bar> !clear && g++ -D OII -std=c++17 -O2 %:t -o %:r.out && ./%:r.out < input.txt > output.txt & ; tail -f output.txt<CR>
+      autocmd FileType cpp noremap <F10> :w <bar> !clear && g++ -D OII -std=c++17 -O2 %:t -o %:r.out && ./%:r.out < input.txt > output.txt & tail -f output.txt<CR>
 
       let &t_SI = "\e[6 q"
       let &t_EI = "\e[2 q"

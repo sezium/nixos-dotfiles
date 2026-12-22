@@ -32,11 +32,6 @@ in
         vibrancy_darkness = 0.0
       }
 
-      # GENERAL
-      general {
-        grace = 0
-      }
-
       # ANIMATION
       animations {
         enabled = true

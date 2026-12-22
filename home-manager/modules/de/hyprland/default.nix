@@ -14,6 +14,7 @@ let
         hl.env("GBM_BACKEND", "nvidia-drm")
         hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
         hl.env("LIBVA_DRIVER_NAME", "nvidia")
+        hl.env("NVD_BACKEND", "direct")
         hl.env("GDK_BACKEND", "wayland,x11,*")
         hl.env("SDL_VIDEODRIVER", "wayland")
         hl.env("CLUTTER_BACKEND", "wayland")
@@ -21,10 +22,23 @@ let
     else
       "-- nessuna GPU NVIDIA su questa macchina: nessuna env iniettata";
 
+  monitorBlock =
+    if config.myHyprland.nvidiaDesktop then
+      ''
+        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.0 })
+      ''
+    else
+      ''
+        hl.monitor({ output = "eDP-1",    mode = "preferred", position = "auto", scale = 1.0 })
+        hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@60", position = "auto", scale = 2.0, mirror = "eDP-1" })
+        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.0 })
+      '';
+
   hyprLuaFinal = pkgs.replaceVars ./hyprland.lua {
     scriptsDir = cfg.scripts;
     screenshotsDir = cfg.screenshots;
     nvidiaEnvBlock = nvidiaEnvBlock;
+    monitorBlock = monitorBlock;
 
     # Questi NON sono placeholder Nix: sono variabili letterali di wpctl
     # (@DEFAULT_AUDIO_SINK@ / @DEFAULT_AUDIO_SOURCE@) che devono restare
@@ -51,6 +65,9 @@ in
   config = {
     wayland.windowManager.hyprland = {
       enable = true;
+      # pacchetto e portal arrivano dal modulo NixOS programs.hyprland
+      package = null;
+      portalPackage = null;
     };
 
     xdg.configFile."hypr/hyprland.lua".source = hyprLuaFinal;

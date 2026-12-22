@@ -20,8 +20,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
 -----------------
 ---- MONITOR ----
 -----------------
-hl.monitor({ output = "eDP-1",    mode = "preferred", position = "auto", scale = 1.0})
-hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@60", position = "auto", scale = 2.0, mirror = "eDP-1"})
+@monitorBlock@
 
 hl.layer_rule({ match = { namespace = "selection" }, no_anim = true })
 
@@ -147,7 +146,7 @@ hl.animation({leaf = "specialWorkspaceOut", enabled = true, speed = prod(5), bez
 ---------------
 hl.config({
     input = {
-        kb_layout = "us, it",
+        kb_layout = "us,it",
         repeat_delay = 200,
         repeat_rate = 30,
         accel_profile = "flat",
@@ -229,7 +228,7 @@ hl.window_rule({
 ---- KEYBINDS ----
 --------------------
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("uwsm stop"))
+hl.bind(mainMod .. " + Escape", hl.dsp.exit())
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -241,8 +240,8 @@ hl.bind(mainMod .. " + space", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + 0", hl.dsp.exec_cmd(lockScreen))
 
-hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "l" }))
-hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "r" }))
+hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "r" }))
+hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "l" }))
 hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "u" }))
 hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "d" }))
 

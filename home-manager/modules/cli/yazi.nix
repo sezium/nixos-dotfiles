@@ -25,12 +25,6 @@
         image_quality = 90;
         sixel_friction = 15;
       };
-      opener.rules = [
-        {
-          run = "${pkgs.xdg-utils}/bin/xdg-open $FILE";
-        }
-      ];
-
     };
   };
 }

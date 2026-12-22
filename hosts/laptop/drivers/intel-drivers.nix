@@ -1,31 +1,18 @@
 { lib, pkgs, config, ... }:
-with lib;
 let
   cfg = config.drivers.intel;
 in
 {
-  options.drivers.intel = {
-    enable = mkEnableOption "Enable Intel Graphics Drivers";
-  };
+  options.drivers.intel.enable = lib.mkEnableOption "Intel Graphics Drivers";
 
-  config = mkIf cfg.enable {
-    nixpkgs.config.packageOverrides = pkgs: {
-      vaapiIntel = pkgs.vaapiIntel.override { enableHybridCodec = true; };
-    };
-
+  config = lib.mkIf cfg.enable {
+    # Nessun videoDrivers = [ "intel" ]: il driver "modesetting" e' quello giusto
     hardware.graphics = {
       enable = true;
-      extraPackages = with pkgs; [
-        intel-media-driver
-        libvdpau-va-gl
-        libva
-			  libva-utils
-      ];
+      enable32Bit = true;
+      extraPackages = [ pkgs.intel-media-driver ]; # VA-API per UHD 620
     };
 
-  # Load intel driver for Xorg and Wayland
-  services.xserver.enable = true;
-  services.xserver.videoDrivers = ["intel"];
-
+    environment.systemPackages = [ pkgs.libva-utils ]; # comando: vainfo
   };
 }

@@ -1,11 +1,7 @@
 { pkgs, ... }: {
 
   environment.systemPackages = with pkgs; [
-    pkgs.nvidia-docker
-    pkgs.home-manager
-
+    home-manager
     xdg-utils
-    xdg-desktop-portal
-    xdg-desktop-portal-gtk
   ];
 }

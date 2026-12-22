@@ -5,6 +5,7 @@
     ./bluetooth.nix
     ./common_packages.nix
     ./gvfs.nix
+    ./hyprland.nix
     ./home-manager.nix
     ./ld.nix
     ./mime.nix

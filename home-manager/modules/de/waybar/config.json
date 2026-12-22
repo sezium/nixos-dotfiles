@@ -2,10 +2,23 @@
   "layer": "top",
   "position": "top",
   "reload_style_on_change": true,
-  "modules-left": ["hyprland/workspaces"],
-  "modules-center": ["clock"],
-  "modules-right": ["group/expand", "custom/keyboard", "bluetooth", "network", "battery", "custom/power"],
-
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "group/expand",
+    "tray",
+    "hyprland/language",
+    "pulseaudio",
+    "backlight",
+    "bluetooth",
+    "network",
+    "battery",
+    "custom/power"
+  ],
   "hyprland/workspaces": {
     "format": "{icon}",
     "format-icons": {
@@ -14,24 +27,25 @@
       "empty": ""
     },
     "persistent-workspaces": {
-      "*": [ 1,2,3,4,5 ]
-    }
+      "*": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "on-click": "activate"
   },
   "custom/power": {
     "tooltip": false,
     "format": "⏻",
-    "on-click": "poweroff",
-    "escape": true
-  },
-  "custom/keyboard": {
-  "exec": "hyprctl devices -j | jq -r '.keyboards[] | select(.main == true) | .active_keymap' | awk '{if ($0 == \"Italian\") print \"IT\"; else if ($0 == \"English (US)\") print \"US\"; else print $0}'",
-    "interval": 1,
-    "format": " {}", 
-    "tooltip": false
+    "on-click": "~/.config/scripts/powermenu.sh",
+    "on-click-right": "~/.config/scripts/powermenu.sh"
   },
   "clock": {
     "format": "{:%I:%M:%S %p} ",
-    "interval": 1,   
+    "interval": 1,
     "tooltip-format": "<tt>{calendar}</tt>",
     "calendar": {
       "format": {
@@ -39,37 +53,40 @@
       }
     },
     "actions": {
-      "on-click-right": "shift_down",
-      "on-click": "shift_up"
-    }
+      "on-scroll-up": "shift_down",
+      "on-scroll-down": "shift_up"
+    },
+    "format-alt": "{:%A %d %B %Y}",
+    "format-alt-click": 1,
+    "on-click-right": "$TERMINAL --hold -e cal -y"
   },
   "network": {
     "format-wifi": " ",
-    "format-ethernet":" ",
+    "format-ethernet": " ",
     "format-disconnected": " ",
     "tooltip-format-disconnected": "Error",
     "tooltip-format-wifi": "{essid} ({signalStrength}%)  ",
     "tooltip-format-ethernet": "{ifname}  ",
-    "on-click": "kitty nmtui"
+    "format-alt": " {signalStrength}%",
+    "format-alt-click": 1,
+    "on-click-right": "$TERMINAL -e nmtui"
   },
-"bluetooth": {
+  "bluetooth": {
     "format-on": "󰂯",
     "format-off": "󰂲",
-    "format-disabled": "NO BLUETOOTH",
-
+    "format-disabled": "󰂲",
     "format-connected": "󰂯",
-    "format-alt": "󰂯",
-
     "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\n{device_address}",
     "tooltip-format-enumerate-connected-battery": "{device_alias}\n{device_address}\n{device_battery_percentage}%",
-
-    "on-click": "if bluetoothctl show | grep -q 'Powered: yes'; then bluetoothctl power off; else bluetoothctl power on; fi",
-    "on-click-right": "blueman-manager"
-},
+    "format-alt": "󰂯 {num_connections}",
+    "format-alt-click": 1,
+    "on-click-right": "blueman-manager",
+    "on-click-middle": "if bluetoothctl show | grep -q 'Powered: yes'; then bluetoothctl power off; else bluetoothctl power on; fi"
+  },
   "battery": {
-    "interval": 1, 
+    "interval": 30,
     "states": {
       "good": 95,
       "warning": 30,
@@ -86,13 +103,16 @@
       "󰂀",
       "󰂂",
       "󰁹"
-    ]
+    ],
+    "format-alt-click": 1,
+    "on-click-right": "$TERMINAL --hold -e upower -i /org/freedesktop/UPower/devices/DisplayDevice"
   },
   "custom/expand": {
     "format": "",
-    "tooltip": false
+    "tooltip": false,
+    "on-click-right": "$TERMINAL -e btop"
   },
-  "custom/endpoint":{
+  "custom/endpoint": {
     "format": "|",
     "tooltip": false
   },
@@ -103,22 +123,61 @@
       "transition-to-left": true,
       "click-to-reveal": true
     },
-    "modules": ["custom/expand", "cpu","memory", "temperature", "custom/endpoint"]
-
+    "modules": [
+      "custom/expand",
+      "cpu",
+      "memory",
+      "temperature",
+      "custom/endpoint"
+    ]
   },
   "cpu": {
     "format": "󰻠",
-    "tooltip": true
+    "tooltip": true,
+    "format-alt": "󰻠 {usage}%",
+    "format-alt-click": 1,
+    "on-click-right": "$TERMINAL -e btop"
   },
   "memory": {
-    "format": ""
+    "format": "",
+    "format-alt": " {percentage}%",
+    "format-alt-click": 1,
+    "on-click-right": "$TERMINAL -e btop"
   },
   "temperature": {
     "critical-threshold": 80,
-    "format": ""
+    "format": "",
+    "format-alt": " {temperatureC}°C",
+    "format-alt-click": 1,
+    "on-click-right": "$TERMINAL -e btop"
   },
   "tray": {
     "icon-size": 15,
     "spacing": 10
+  },
+  "hyprland/language": {
+    "format": "󰌌",
+    "format-en": "US",
+    "format-it": "IT",
+    "tooltip": false,
+    "format-alt": "󰌌 {}",
+    "format-alt-click": 1,
+    "on-click-right": "hyprctl switchxkblayout all next"
+  },
+  "pulseaudio": {
+    "format": "󰕾",
+    "format-muted": "󰝟",
+    "format-alt": "󰕾 {volume}%",
+    "format-alt-click": 1,
+    "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+  "backlight": {
+    "format": "󰃠",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-",
+    "format-alt": "󰃠 {percent}%",
+    "format-alt-click": 1,
+    "on-click-right": "~/.config/scripts/brightness.sh"
   }
-} 
+}

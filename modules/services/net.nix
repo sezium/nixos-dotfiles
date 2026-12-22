@@ -7,5 +7,9 @@
 #
 # -----------------------------------------------------------------------------
 {
+  # LocalSend (installato su entrambi gli host)
+  networking.firewall.allowedTCPPorts = [ 53317 ];
+  networking.firewall.allowedUDPPorts = [ 53317 ];
+
   networking.networkmanager.enable = true;  # Enables NetworkManager for managing network connections (Wi-Fi, Ethernet, VPN)
 }
