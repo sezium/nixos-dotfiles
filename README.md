@@ -1,5 +1,6 @@
 # NixOS Config 
 
+![Anteprima del desktop](preview.png)
 
 
 ## Features
