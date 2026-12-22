@@ -26,6 +26,7 @@
     homeStateVersion = "26.05";
 
     user = "sezium";
+    apps = import ./apps.nix;
 
     hosts = [
       { hostname = "laptop";   stateVersion = "26.05"; }
@@ -35,7 +36,7 @@
     makeSystem = { hostname, stateVersion }: nixpkgs.lib.nixosSystem {
       system = system;
       specialArgs = {
-        inherit inputs stateVersion hostname user;
+        inherit inputs stateVersion hostname user apps;
         # base_dir = ./; # the actual config directory #TODO fix this
       };
 
@@ -58,13 +59,13 @@
       value = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.${system};
         extraSpecialArgs = {
-          inherit inputs homeStateVersion user;
+          inherit inputs homeStateVersion user apps;
         };
 
         modules = [
           ./home-manager/home.nix
           stylix.homeModules.stylix
-          { myHyprland.nvidiaDesktop = host.hostname == "desktop"; }
+          ./home-manager/hosts/${host.hostname}.nix
         ];
       };
     }) hosts);

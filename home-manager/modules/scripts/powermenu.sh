@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
-choice=$(printf 'Blocca\nSospendi\nEsci\nRiavvia\nSpegni' | wofi --dmenu --prompt Power)
+choice=$(printf '%s\n' \
+  "󰌾  Lock" \
+  "󰒲  Suspend" \
+  "󰍃  Log out" \
+  "󰜉  Reboot" \
+  "󰐥  Shut down" | $MENU --prompt Power)
 
 case "$choice" in
-  Blocca)   hyprlock ;;
-  Sospendi) hyprlock & sleep 1; systemctl suspend ;;
-  Esci)     hyprctl dispatch 'hl.dsp.exit()' ;;
-  Riavvia)  systemctl reboot ;;
-  Spegni)   systemctl poweroff ;;
+  *"Lock")      $LOCKSCREEN ;;
+  *"Suspend")   $LOCKSCREEN & sleep 1; systemctl suspend ;;
+  *"Log out")   hyprctl dispatch 'hl.dsp.exit()' ;;
+  *"Reboot")    systemctl reboot ;;
+  *"Shut down") systemctl poweroff ;;
 esac

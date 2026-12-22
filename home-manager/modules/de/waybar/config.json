@@ -69,7 +69,7 @@
     "tooltip-format-ethernet": "{ifname}  ",
     "format-alt": " {signalStrength}%",
     "format-alt-click": 1,
-    "on-click-right": "$TERMINAL -e nmtui"
+    "on-click-right": "$TERMINAL -e $NETWORK_TUI"
   },
   "bluetooth": {
     "format-on": "󰂯",
@@ -82,7 +82,7 @@
     "tooltip-format-enumerate-connected-battery": "{device_alias}\n{device_address}\n{device_battery_percentage}%",
     "format-alt": "󰂯 {num_connections}",
     "format-alt-click": 1,
-    "on-click-right": "blueman-manager",
+    "on-click-right": "$BLUETOOTH_MANAGER",
     "on-click-middle": "if bluetoothctl show | grep -q 'Powered: yes'; then bluetoothctl power off; else bluetoothctl power on; fi"
   },
   "battery": {
@@ -110,7 +110,7 @@
   "custom/expand": {
     "format": "",
     "tooltip": false,
-    "on-click-right": "$TERMINAL -e btop"
+    "on-click-right": "$TERMINAL -e $SYSMONITOR"
   },
   "custom/endpoint": {
     "format": "|",
@@ -136,20 +136,20 @@
     "tooltip": true,
     "format-alt": "󰻠 {usage}%",
     "format-alt-click": 1,
-    "on-click-right": "$TERMINAL -e btop"
+    "on-click-right": "$TERMINAL -e $SYSMONITOR"
   },
   "memory": {
     "format": "",
     "format-alt": " {percentage}%",
     "format-alt-click": 1,
-    "on-click-right": "$TERMINAL -e btop"
+    "on-click-right": "$TERMINAL -e $SYSMONITOR"
   },
   "temperature": {
     "critical-threshold": 80,
     "format": "",
     "format-alt": " {temperatureC}°C",
     "format-alt-click": 1,
-    "on-click-right": "$TERMINAL -e btop"
+    "on-click-right": "$TERMINAL -e $SYSMONITOR"
   },
   "tray": {
     "icon-size": 15,
@@ -170,7 +170,7 @@
     "format-alt": "󰕾 {volume}%",
     "format-alt-click": 1,
     "on-click-middle": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-    "on-click-right": "pavucontrol"
+    "on-click-right": "$MIXER"
   },
   "backlight": {
     "format": "󰃠",

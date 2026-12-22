@@ -1,65 +1,33 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, apps, ... }:
 
 let
-  cfg = config.myPaths;
+  cfg = config.myHyprland;
+  toLua = lib.generators.toLua { };
 
-  # Driver / env NVIDIA: centralizzati qui, applicati SOLO se questa
-  # macchina ha effettivamente una GPU NVIDIA e un desktop Hyprland
-  # attivo. Esposto come option così il modulo NixOS di sistema può
-  # impostarlo a true sulle macchine desktop con NVIDIA, lasciandolo
-  # false (default) ovunque altrove (es. laptop senza NVIDIA).
-  nvidiaEnvBlock =
-    if config.myHyprland.nvidiaDesktop then
-      ''
-        hl.env("GBM_BACKEND", "nvidia-drm")
-        hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
-        hl.env("LIBVA_DRIVER_NAME", "nvidia")
-        hl.env("NVD_BACKEND", "direct")
-        hl.env("GDK_BACKEND", "wayland,x11,*")
-        hl.env("SDL_VIDEODRIVER", "wayland")
-        hl.env("CLUTTER_BACKEND", "wayland")
-      ''
-    else
-      "-- nessuna GPU NVIDIA su questa macchina: nessuna env iniettata";
+  # monitor di riserva, valido su qualsiasi host
+  monitors = cfg.monitors ++ [
+    { output = ""; mode = "preferred"; position = "auto"; scale = 1.0; }
+  ];
 
-  monitorBlock =
-    if config.myHyprland.nvidiaDesktop then
-      ''
-        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.0 })
-      ''
-    else
-      ''
-        hl.monitor({ output = "eDP-1",    mode = "preferred", position = "auto", scale = 1.0 })
-        hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@60", position = "auto", scale = 2.0, mirror = "eDP-1" })
-        hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.0 })
-      '';
-
-  hyprLuaFinal = pkgs.replaceVars ./hyprland.lua {
-    scriptsDir = cfg.scripts;
-    screenshotsDir = cfg.screenshots;
-    nvidiaEnvBlock = nvidiaEnvBlock;
-    monitorBlock = monitorBlock;
-
-    # Questi NON sono placeholder Nix: sono variabili letterali di wpctl
-    # (@DEFAULT_AUDIO_SINK@ / @DEFAULT_AUDIO_SOURCE@) che devono restare
-    # cosi' nel file finale. Passando null disabilitiamo la sostituzione
-    # E il controllo "unsubstituted identifier" di replaceVars per loro.
-    DEFAULT_AUDIO_SINK = null;
-    DEFAULT_AUDIO_SOURCE = null;
-  };
+  luaFiles = [ "env" "settings" "animations" "binds" "autostart" "theme" ];
 in
 {
-  options.myHyprland.nvidiaDesktop = lib.mkOption {
-    type = lib.types.bool;
-    default = false;
-    description = ''
-      Abilita le variabili d'ambiente NVIDIA (GBM_BACKEND,
-      __GLX_VENDOR_LIBRARY_NAME, LIBVA_DRIVER_NAME, ...) dentro la
-      configurazione Hyprland. Da impostare a true SOLO sulle macchine
-      desktop con GPU NVIDIA (tipicamente settato dal modulo NixOS di
-      sistema in base all'host); deve restare false su laptop o
-      macchine senza NVIDIA per non rompere l'avvio di Wayland.
-    '';
+  options.myHyprland = {
+    monitors = lib.mkOption {
+      type = lib.types.listOf lib.types.attrs;
+      default = [ ];
+      description = "Monitor specifici dell'host (argomenti di hl.monitor).";
+    };
+    env = lib.mkOption {
+      type = lib.types.attrsOf lib.types.str;
+      default = { };
+      description = "Variabili d'ambiente specifiche dell'host o della GPU.";
+    };
+    extraLua = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = "Lua aggiuntivo per questo host.";
+    };
   };
 
   config = {
@@ -70,6 +38,25 @@ in
       portalPackage = null;
     };
 
-    xdg.configFile."hypr/hyprland.lua".source = hyprLuaFinal;
+    home.sessionVariables = apps.env;
+
+    xdg.configFile = {
+      "hypr/hyprland.lua".source = ./hyprland.lua;
+
+      "hypr/vars.lua".text = "return " + toLua {
+        env = apps.env;
+        scriptsDir = config.myPaths.scripts;
+        screenshotsDir = config.myPaths.screenshots;
+      };
+
+      "hypr/host.lua".text = lib.concatStringsSep "\n" (
+        map (m: "hl.monitor(${toLua m})") monitors
+        ++ lib.mapAttrsToList (n: v: "hl.env(${toLua n}, ${toLua v})") cfg.env
+        ++ [ cfg.extraLua ]
+      );
+    } // lib.listToAttrs (map (n: {
+      name = "hypr/${n}.lua";
+      value.source = ./lua + "/${n}.lua";
+    }) luaFiles);
   };
 }

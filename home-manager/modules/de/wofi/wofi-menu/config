@@ -8,10 +8,9 @@ yoffset=-10 # update this when touching hyprland yoffset
 xoffset=  0 # update this when touching hyprland xoffset
 
 show=drun
-prompt=Apps
 filter_rate=100
 allow_markup=true
-no_actions=false
+no_actions=true
 halign=fill
 orientation=vertical
 content_halign=fill
@@ -20,9 +19,8 @@ allow_images=true
 image_size=32
 gtk_dark=true
 prompt=Search
-term=kitty  # update this when touching default terminal
 hide_scroll=true
-matching=fuzzy
+matching=contains
 
 # I can also use lines to specify how many entry I want instead of using height
 # It should be used after height to work.

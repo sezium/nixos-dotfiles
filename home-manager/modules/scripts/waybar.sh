@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-
-WAYBAR_PROCESS=".waybar-wrapped"
-
-if pgrep -x "$WAYBAR_PROCESS" > /dev/null; then
-    pkill -x "$WAYBAR_PROCESS"
+# mostra/nasconde la barra
+if pgrep -x ".$BAR-wrapped" > /dev/null; then
+    pkill -x ".$BAR-wrapped"
 else
-    waybar &
+    $BAR &
 fi
