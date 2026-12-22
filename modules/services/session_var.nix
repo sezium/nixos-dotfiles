@@ -10,7 +10,7 @@
   environment.sessionVariables = {
     TERMINAL = "kitty";
     EDITOR = "nvim";
-    BROWSER = "librewolf"; # TODO check if this is correct or else add browser to the session var in home-manager
+    BROWSER = "brave";
     CHROME_EXECUTABLE = "brave";
   };
 }
