@@ -4,7 +4,6 @@ local fileManager = "$FILEMANAGER"
 local menu        = "$LAUNCHER"
 local lockScreen  = "$LOCKSCREEN"
 local browser     = "$BROWSER"
-local appBar      = "$BAR"
 local mainMod = "SUPER"
 local normal = require("theme")
 local scriptsDir = vars.scriptsDir
@@ -69,14 +68,14 @@ hl.bind(mainMod .. " + E", function()
     zen = not zen
     if zen then
         hl.config({ general = { border_size = 0, gaps_in = 0, gaps_out = 0 } })
-        hl.exec_cmd("pkill " .. appBar)
+        hl.exec_cmd(scriptsDir .. "/waybar.sh hide")
     else
         hl.config({ general = {
             border_size = normal.border_size,
             gaps_in = normal.gaps_in,
             gaps_out = normal.gaps_out,
         } })
-        hl.exec_cmd(appBar)
+        hl.exec_cmd(scriptsDir .. "/waybar.sh show")
     end
 end)
 

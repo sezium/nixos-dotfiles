@@ -44,7 +44,7 @@ in
 
     github = lib.mkOption {
       type = lib.types.str;
-      default = "${home}/github";
+      default = "${config.myPaths.docs}/github";
     };
     scripts = lib.mkOption {
       type = lib.types.str;
