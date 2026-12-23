@@ -9,7 +9,7 @@
     ./kitty.nix
     ./oh-my-posh.nix
     ./tmux.nix
-    ./vim.nix
+    ./vim
     ./yazi.nix
     ./zoxide.nix
     ./zsh.nix
