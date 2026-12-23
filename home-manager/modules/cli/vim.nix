@@ -19,7 +19,8 @@ in {
   # on first execution, run :CocInstall coc-clangd
   # "vi": vim minimale per il C, senza plugin (vim e nvim restano invariati)
   xdg.configFile."ce/vimrc".source = ./ce/vimrc;
-  programs.zsh.shellAliases.vi = "vim -u ${config.xdg.configHome}/ce/vimrc";
+  programs.bash.enable = true; # cosi' anche ckitty eredita l'alias
+  home.shellAliases.vi = "vim -u ${config.xdg.configHome}/ce/vimrc";
 
   programs.vim = {
     enable = true;

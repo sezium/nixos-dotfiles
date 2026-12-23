@@ -4,5 +4,6 @@
     enable = true;
     useTheme = "gruvbox";
     enableZshIntegration = true;         
+    enableBashIntegration = false;
   };
 }

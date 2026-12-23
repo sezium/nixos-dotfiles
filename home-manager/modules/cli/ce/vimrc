@@ -6,6 +6,9 @@ set nocompatible
 " Colori della sintassi
 syntax on
 
+" Non segnare in rosso le { } dentro le [ ] (es. d[{x, y}] in C++)
+let c_no_bracket_error = 1
+
 " Rileva il tipo di file e carica indentazione e regole specifiche:
 " per i file .c e .h attiva da solo l'indentazione 'cindent',
 " che conosce la sintassi del C (graffe, if/for senza parentesi, switch)

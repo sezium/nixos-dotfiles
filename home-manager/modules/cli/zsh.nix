@@ -26,6 +26,7 @@ in
             vig = "${paths.scripts}/vig.sh";
 
             se = "sudoedit";
+            ckitty = "kitty --detach -c NONE bash";
 
             ".." = "cd ..";
             "..." = "cd ../..";

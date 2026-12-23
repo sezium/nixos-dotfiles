@@ -44,7 +44,7 @@ in
       # PROFILE PHOTO
       image {
         monitor =
-        path = ${paths.images}/icon_256x256.png
+        path = ${paths.images}/icon_400x400.png
         border_size = 0
         size = 200
         rounding = -1
@@ -93,6 +93,7 @@ in
 
       fade_on_empty = false
       hide_input = false
+      placeholder_text = Password
 
       position = 0, -210
       halign = center
