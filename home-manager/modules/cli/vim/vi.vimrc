@@ -33,14 +33,14 @@ colorscheme morning
 highlight Normal      guifg=#e4e4e4 guibg=#000000
 highlight Constant    guibg=NONE
 highlight EndOfBuffer guibg=NONE
+highlight Visual ctermfg=NONE ctermbg=NONE cterm=reverse guifg=NONE guibg=NONE gui=reverse
 
 set laststatus=2
 
-highlight StatusBuffer guifg=#00ff00 guibg=#000000
-highlight StatusFormat guifg=#ffffff guibg=#000000
-highlight StatusType   guifg=#ff5555 guibg=#000000
-highlight StatusPath   guifg=#5555ff guibg=#000000
-highlight StatusModify guifg=#ffff00 guibg=#000000
+highlight StatusBuffer guifg=#2e8b57 guibg=#000000
+highlight StatusType   guifg=#a52a2a guibg=#000000
+highlight StatusPath   guifg=#0000ff guibg=#000000
+highlight StatusModify guifg=#0000ff guibg=#000000
 
 set statusline=
 set statusline+=%#StatusBuffer#\ %n\ 
@@ -53,3 +53,4 @@ set statusline+=%#StatusBuffer#%5l
 set statusline+=%#StatusFormat#/%L
 set statusline+=%#StatusBuffer#\ %4v
 set statusline+=%#StatusModify#\ 0x%04B
+set statusline+=%#StatusBuffer#\ 
