@@ -10,10 +10,6 @@
   ],
   "modules-right": [
     "group/expand",
-    "tray",
-    "hyprland/language",
-    "pulseaudio",
-    "backlight",
     "bluetooth",
     "network",
     "battery",
@@ -94,7 +90,7 @@
     },
     "format": "{capacity}% {icon}",
     "format-charging": "{capacity}% 󰂄",
-    "format-plugged": "{capacity}% 󰂄 ",
+    "format-plugged": "{capacity}% 󰂄",
     "format-alt": "{time} {icon}",
     "format-icons": [
       "󰁻",
@@ -125,9 +121,13 @@
     },
     "modules": [
       "custom/expand",
+      "hyprland/language",
+      "pulseaudio",
+      "backlight",
       "cpu",
       "memory",
       "temperature",
+      "tray",
       "custom/endpoint"
     ]
   },
