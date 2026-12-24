@@ -60,7 +60,7 @@
     prismlauncher
 
     #browser
-    brave
+    brave-origin
 
     # File manager / XFCE tools
     xfconf

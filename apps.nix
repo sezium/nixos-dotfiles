@@ -2,7 +2,7 @@
 {
   env = {
     TERMINAL = "kitty";
-    BROWSER = "brave";
+    BROWSER = "brave-origin";
     FILEMANAGER = "thunar";
     EDITOR = "nvim";
     LAUNCHER = "wofi --show drun";
@@ -18,7 +18,7 @@
 
   # file .desktop per le associazioni MIME (da cambiare insieme a env)
   desktop = {
-    browser = "brave-browser.desktop";
+    browser = "brave-origin.desktop";
     fileManager = "thunar.desktop";
     image = "qimgv.desktop";
     media = "mpv.desktop";
