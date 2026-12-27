@@ -1,5 +1,4 @@
 width=300
-#height=200
 lines=6
 columns=1
 
@@ -21,6 +20,3 @@ gtk_dark=true
 prompt=Search
 hide_scroll=true
 matching=contains
-
-# I can also use lines to specify how many entry I want instead of using height
-# It should be used after height to work.

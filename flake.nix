@@ -37,7 +37,7 @@
       name = host;
       value = nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = { inherit inputs user apps; };
+        specialArgs = { inherit user apps; };
         modules = nixFiles ./modules/nixos ++ [
           ./hosts/${host}/configuration.nix
           stylix.nixosModules.stylix

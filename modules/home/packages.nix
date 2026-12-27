@@ -56,7 +56,6 @@
     xournalpp
     prismlauncher
 
-    #browser
     brave-origin
 
     # File manager / XFCE tools
@@ -66,7 +65,6 @@
     thunar-archive-plugin
     thunar-dropbox-plugin
     tumbler
-    gvfs
 
     # Browser / web
 

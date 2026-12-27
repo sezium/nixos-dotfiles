@@ -2,7 +2,6 @@
   programs.mpv = {
     enable = true;
     config = {
-      # loop-file = "inf"; # videos loop
       image-display-duration = "inf";
     };
     bindings = {

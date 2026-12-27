@@ -44,9 +44,6 @@
 
       bind -n M-q kill-pane
       bind -n M-Q kill-window
-      # NOTA: kill-session era su M-s, ora libero perche' M-s e' split-window.
-      # Scegli un altro tasto, es. M-Q maiuscolo e' gia' preso da kill-window.
-      # bind -n M-? kill-session
 
       # Alt+Shift+hjkl: scambia il pane attivo con quello adiacente nella direzione
       bind -n M-H swap-pane -t '{left-of}'

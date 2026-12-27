@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   stylix = import ../../shared/theme.nix pkgs // {
     polarity = "either";
@@ -11,9 +11,7 @@
       light = "Gruvbox-Plus-Light";
       dark = "Gruvbox-Plus-Dark";
     };
-    targets = lib.genAttrs
-      [ "nixos-icons" "fzf" "gtk" "hyprland" "yazi" "kitty" "mpv" "neovim" "qt" "tmux" "btop" "vim" "waybar" "zathura" ]
-      (_: { enable = true; })
-      // { hyprlock.enable = false; }; # styled by hand in de/hyprlock.nix
+    targets.qt.enable = true; # not enabled by default here
+    targets.hyprlock.enable = false; # styled by hand in de/hyprlock.nix
   };
 }

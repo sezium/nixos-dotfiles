@@ -2,7 +2,6 @@
 
 let
   vimPlugins = with pkgs.vimPlugins; [
-    vim-plug
     fzf-vim
     vim-airline
     nerdtree

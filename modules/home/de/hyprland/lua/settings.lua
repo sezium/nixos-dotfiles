@@ -14,7 +14,6 @@ hl.config({
 
         col = {
           active_border = "rgb(FFFFFF)",
-          -- active_border = "rgb(005D8D)", -- BLUE LIKE BACKGROUND
           inactive_border = "rgba(00000000)",
 
         }

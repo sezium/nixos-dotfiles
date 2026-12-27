@@ -3,7 +3,6 @@ local terminal    = "$TERMINAL"
 local fileManager = "$FILEMANAGER"
 local menu        = "$LAUNCHER"
 local lockScreen  = "$LOCKSCREEN"
-local browser     = "$BROWSER"
 local mainMod = "SUPER"
 local normal = require("theme")
 local scriptsDir = vars.scriptsDir
