@@ -20,57 +20,42 @@
 
   };
 
-  outputs = { nixpkgs, home-manager, stylix, ... }@inputs: 
+  outputs = { nixpkgs, home-manager, stylix, ... }@inputs:
   let
     system = "x86_64-linux";
-    homeStateVersion = "26.05";
-
+    stateVersion = "26.05"; # do not bump on upgrades
     user = "sezium";
-    apps = import ./apps.nix;
+    apps = import ./modules/shared/apps.nix;
+    hosts = [ "laptop" "desktop" ];
 
-    hosts = [
-      { hostname = "laptop";   stateVersion = "26.05"; }
-      { hostname = "desktop";  stateVersion = "26.05"; }
-    ];
+    # every .nix file in a folder, so no default.nix is needed
+    nixFiles = dir: nixpkgs.lib.filter (nixpkgs.lib.hasSuffix ".nix") (nixpkgs.lib.filesystem.listFilesRecursive dir);
 
-    makeSystem = { hostname, stateVersion }: nixpkgs.lib.nixosSystem {
-      system = system;
-      specialArgs = {
-        inherit inputs stateVersion hostname user apps;
-        # base_dir = ./; # the actual config directory #TODO fix this
-      };
-
-      modules = [
-        ./hosts/${hostname}/configuration.nix
-        stylix.nixosModules.stylix
-      ];
-    };
-
+    perHost = f: nixpkgs.lib.listToAttrs (map f hosts);
   in {
-    nixosConfigurations = nixpkgs.lib.foldl' (configs: host:
-      configs // {
-        "${host.hostname}" = makeSystem {
-          inherit (host) hostname stateVersion;
-        };
-      }) {} hosts;
-
-    homeConfigurations = nixpkgs.lib.listToAttrs (map (host: {
-      name = "${user}@${host.hostname}";
-      value = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.${system};
-        extraSpecialArgs = {
-          inherit inputs homeStateVersion user apps;
-        };
-
-        modules = [
-          ./home-manager/home.nix
-          stylix.homeModules.stylix
-          ./home-manager/hosts/${host.hostname}.nix
+    nixosConfigurations = perHost (host: {
+      name = host;
+      value = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit inputs user apps; };
+        modules = nixFiles ./modules/nixos ++ [
+          ./hosts/${host}/configuration.nix
+          stylix.nixosModules.stylix
+          { networking.hostName = host; system.stateVersion = stateVersion; }
         ];
       };
-    }) hosts);
+    });
 
-
-
+    homeConfigurations = perHost (host: {
+      name = "${user}@${host}";
+      value = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${system};
+        extraSpecialArgs = { inherit inputs user apps stateVersion; };
+        modules = nixFiles ./modules/home ++ [
+          ./hosts/${host}/home.nix
+          stylix.homeModules.stylix
+        ];
+      };
+    });
   };
 }
